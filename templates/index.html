@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huddle - turn team conversations into clear action</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand__mark">Huddle<span class="dot">.</span></div>
+      <div class="brand__tag">Drop in any messy team conversation. Get back what was decided, who owns what, and what's about to fall through the cracks.</div>
+    </div>
+    <div class="mast-right">
+      <nav class="mode-switch">
+        <button class="mode-btn is-active" data-mode="analyze">Analyze</button>
+        <button class="mode-btn" data-mode="memory">Team memory</button>
+      </nav>
+      <div class="provider-badge" id="provider-badge">checking…</div>
+    </div>
+  </header>
+
+  <main class="workspace" id="analyze-view">
+    <!-- INPUT -->
+    <section class="pane pane--input">
+      <p class="eyebrow">The conversation</p>
+      <div class="sample-row" id="sample-row"></div>
+
+      <textarea id="transcript-input" placeholder="Paste a meeting transcript, Slack thread, or email chain here — or load a sample above."></textarea>
+      <div id="transcript-view-wrap" style="display:none;"></div>
+
+      <div class="input-foot">
+        <span class="charcount" id="charcount">0 characters</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-ghost" id="edit-btn" style="display:none;">Edit</button>
+          <button class="btn-primary" id="analyze-btn">Analyze</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="pane pane--output">
+      <div id="results">
+        <div class="placeholder">
+          <div class="placeholder__icon">◷</div>
+          <h2>Nothing analyzed yet</h2>
+          <p>Load a sample or paste a conversation, then hit Analyze.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MEMORY VIEW -->
+  <main class="memory" id="memory-view" style="display:none;">
+    <div class="memory-inner">
+      <p class="eyebrow">Team memory</p>
+      <h1 class="memory-title">Ask across every conversation</h1>
+      <p class="memory-sub">Everything you analyze is remembered. Ask a question and Huddle answers from your team's history — citing the meeting each fact came from.</p>
+
+      <div class="ask-bar">
+        <input id="memory-q" type="text" placeholder="e.g. what did we decide about the refund API?  ·  every open action for Sam" />
+        <button class="btn-primary" id="ask-btn">Ask</button>
+      </div>
+      <div class="ask-suggest" id="ask-suggest"></div>
+
+      <div id="memory-answer"></div>
+
+      <p class="eyebrow" style="margin-top:28px;">Remembered conversations <span id="mem-count"></span></p>
+      <div id="memory-list"></div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
