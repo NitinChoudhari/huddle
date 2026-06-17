@@ -89,9 +89,9 @@ python app.py                 # open http://localhost:5000
 
 | Provider | Set `PROVIDER=` | Needs |
 |----------|-----------------|-------|
-| Azure OpenAI *(recommended for this hackathon)* | `azure` | endpoint, key, deployment name |
+| Azure OpenAI | `azure` | endpoint, key, deployment name |
 | OpenAI | `openai` | `OPENAI_API_KEY`, `OPENAI_MODEL` |
-| Ollama (local, RTX 4060) | `ollama` | a pulled model, e.g. `ollama pull llama3.1` |
+| Ollama | `ollama` | a pulled model, e.g. `ollama pull llama3.1` |
 
 > Out of the box `.env.example` ships with `DEMO_MODE=1`, so you can run and demo the three
 > bundled samples immediately with no key. Set `DEMO_MODE=0` once your provider is configured
@@ -135,8 +135,6 @@ huddle/
 | Name | Role |
 |------|------|
 | Nitin Choudhari | Solo build — architecture, backend, agent design, frontend, prompts |
-
-*(Update this table if you add teammates — the hackathon allows up to 3.)*
 
 ## Honest limitations
 
